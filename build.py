@@ -46,12 +46,12 @@ def play_button(medium, lazy=False):
         return ('<a class="badge" href="%s" aria-label="Get it on Google Play: %s" rel="noopener">'
                 '<img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" '
                 'style="width:200px;height:auto"%s></a>' % (link, NAME, ' loading="lazy"' if lazy else ""))
-    return ('<a class="btn" href="%s" rel="noopener">Coming soon to Google Play</a>' % link)
+    return '<span class="btn">Coming soon to Google Play</span>'
 
 
 TITLE = "Pylonfall - 3D Sci-Fi Tower Defense for Android"
-DESC = ("Defend your core against waves arriving by ground, water and air in Pylonfall, a 3D sci-fi tower defense "
-        "for Android. 99-mission campaign, skirmish maps, boss fights. Free to play, plays offline.")
+DESC = ("Pylonfall is a free 3D sci-fi tower defense for Android. Hold off waves by ground, water and air in "
+        "a 99-mission campaign. Plays offline.")
 OG_ALT = "Pylonfall title on a dark teal background next to two in-game screenshots of a sci-fi tower defense map"
 
 FAQ = [
@@ -60,8 +60,8 @@ FAQ = [
      "rewarded ad gives a one-time supply drop of extra credits per mission. A one-time purchase, Pylonfall "
      "Premium, removes all ads and makes the supply drop free. There are no subscriptions and no loot boxes."),
     ("Is Pylonfall on Google Play yet?",
-     "Coming soon. This page links to the Google Play listing, which will be live at that address once the game "
-     "is released."),
+     ("Yes, for Android phones and tablets." if LIVE else
+      "Not yet. It is coming to Google Play, and this page will link to it on release day.")),
     ("Do I need an account or an internet connection?",
      "No account and no sign-in. The game plays offline and saves your progress on your own device. The internet "
      "is only used to show ads and to handle the Premium purchase."),
@@ -115,7 +115,7 @@ def jsonld():
             "playMode": "SinglePlayer",
             "inLanguage": "en",
                         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-            "installUrl": PLAY_BASE,
+            **({"installUrl": PLAY_BASE} if LIVE else {}),
             "url": SITE + "/",
             "image": OG_IMAGE,
             "screenshot": [SITE + "/img/" + f for f, _ in SHOTS],
@@ -198,8 +198,7 @@ def footer(prefix=""):
 <ul>
 <li><a href="{p}privacy-policy.html">Privacy policy</a></li>
 <li><a href="{p}delete-data.html">Delete your data</a></li>
-<li><a href="{play}" rel="noopener">Pylonfall on Google Play</a></li>
-<li>Contact: <a href="mailto:{mail}">{mail}</a></li>
+{playli}<li>Contact: <a href="mailto:{mail}">{mail}</a></li>
 </ul>
 <p class="note">Screenshots on this page are in-game screenshots.</p>
 </div>
@@ -227,7 +226,7 @@ def footer(prefix=""):
 </div>
 </div>
 </footer>""".format(
-        p=prefix, play=esc(play("footer")), mail=EMAIL, hub=hub("footer"), s_cyber=sister("cybermaniac"),
+        p=prefix, playli=('<li><a href="%s" rel="noopener">Pylonfall on Google Play</a></li>\n' % esc(play("footer")) if LIVE else ""), mail=EMAIL, hub=hub("footer"), s_cyber=sister("cybermaniac"),
         s_knowdrop=sister("knowdrop"), s_tank=sister("tankageddon"), s_mahjong=sister("mahjong365"),
         s_lingua=sister("lingua"), s_bilingua=sister("bilingua"), s_prep=sister("prep4cert"),
         s_net=sister("netcheck"), s_intercom=sister("intercom"), s_crack=sister("crackafold"),
