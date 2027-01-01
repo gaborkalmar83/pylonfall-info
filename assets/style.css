@@ -53,7 +53,7 @@ nav a:hover{color:var(--amber);text-decoration:underline}
 .cta small{color:var(--muted);font-size:.95rem}
 .chips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 13px;font-size:.92rem;color:var(--text)}
-.art{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 0 0 1px rgba(34,227,240,.08),0 18px 40px rgba(0,0,0,.35)}
+.art{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0f2233;box-shadow:0 0 0 1px rgba(34,227,240,.08),0 18px 40px rgba(0,0,0,.35)}
 .art svg{display:block;width:100%;height:auto}
 .grid{display:grid;gap:16px;margin-top:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
