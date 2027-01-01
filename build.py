@@ -19,7 +19,7 @@ NAME = "Pylonfall"
 SLUG = "pylonfall"
 PKG = "com.kalmarium.pylonfall"
 EMAIL = "kalmariumservices@gmail.com"
-TODAY = "2026-12-19"
+TODAY = "2027-01-01"
 OG_IMAGE = SITE + "/assets/og.jpg"
 PLAY_BASE = "https://play.google.com/store/apps/details?id=" + PKG
 
