@@ -168,9 +168,7 @@ def head(title, desc, path, extra="", root_prefix="", with_og=True, noindex=Fals
     return "\n".join(h)
 
 
-LOGO = ('<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
-        '<polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#091216" stroke="#22e3f0" stroke-width="4" stroke-linejoin="round"/>'
-        '<path d="M32 16L44 44H20Z" fill="#fbbf24"/></svg>')
+LOGO = '<img src="favicon.svg" width="34" height="34" alt="" style="border-radius:8px">'
 
 
 def header(prefix=""):
