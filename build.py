@@ -492,7 +492,14 @@ def sitemap():
     return "\n".join(out) + "\n"
 
 
+# promo video
+PROMO = '<!-- promo-video --><section class="promo-video" itemscope itemtype="https://schema.org/VideoObject" style="max-width:46rem;margin:2rem auto;padding:0 1rem;box-sizing:border-box;min-width:0"><meta itemprop="name" content="Pylonfall: Hold the rift"><meta itemprop="description" content="Pylonfall is a 3D sci-fi tower defense. You build pylons on a dark, glowing battlefield and hold the core against walkers, gunships, warships and machines that dig. Every wave shows what is coming, so you can plan ahead. There are ten towers, from the Pulse Laser to the Torpedo Bay, each with three upgrade levels and a special upgrade of its own. The campaign has 99 missions with named bosses such as the Titan and the Leviathan, and Skirmish mode builds fresh maps in three sizes. The banner never shows during a mission."><meta itemprop="thumbnailUrl" content="https://pylonfall.kalmarium.com/promo.webp"><meta itemprop="contentUrl" content="https://pylonfall.kalmarium.com/promo.mp4"><meta itemprop="uploadDate" content="2027-01-01T12:00:00+01:00"><meta itemprop="duration" content="PT24S"><h2>Watch the video</h2><video controls playsinline preload="none" poster="promo.webp" width="1280" height="720" aria-label="Pylonfall: Hold the rift" style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000"><source src="promo.mp4" type="video/mp4"></video></section><!-- /promo-video -->\n'
+PROMO_BEFORE = '<section id="screens"'
+
+
 def write(name, text):
+    if name == "index.html" and PROMO not in text:
+        text = text.replace(PROMO_BEFORE, PROMO + PROMO_BEFORE, 1)
     with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print("wrote", name, len(text), "chars")
